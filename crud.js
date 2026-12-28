@@ -167,6 +167,7 @@ function updateProduct() {
     displayProductList();
     localStorage.setItem('productlist',JSON.stringify(productList));
     clearForm();
+    toggleActionButtons();
     showtoast("Card Updated Successfully");
 }
 function searchbyname(term) {
