@@ -132,6 +132,15 @@ function showtoast(message) {
 function deleteProduct(productIndex) {
     console.log("deleted",productIndex);
     productList.splice(productIndex,1);
+    // Keep the open edit on the same product
+    if (productIndex < currentUpdateIndex) {
+        currentUpdateIndex--;
+    }
+    else if (productIndex == currentUpdateIndex) {
+        currentUpdateIndex = -1;
+        clearForm();
+        toggleActionButtons();
+    }
     displayProductList();
     localStorage.setItem('productlist',JSON.stringify(productList));
 }
@@ -166,6 +175,7 @@ function updateProduct() {
     productList[currentUpdateIndex].desc = pDescIn.value; 
     displayProductList();
     localStorage.setItem('productlist',JSON.stringify(productList));
+    currentUpdateIndex = -1;
     clearForm();
     toggleActionButtons();
     showtoast("Card Updated Successfully");
