@@ -91,17 +91,19 @@ function displayProductList(list) {
     var cartona = '<div class="row g-3">';
     for(var i=0;i<list.length;i++)
         {
+            // Index in productList, not in the filtered list
+            var productIndex = productList.indexOf(list[i]);
             cartona += `
             <div class="col-md-3">
             <div class="inner shadow position-relative">
             <div class="d-flex position-absolute top-0 end-0 m-2">
-            <button class="btn p-0" onclick="setUpFormToUpdateProduct(${i})">
+            <button class="btn p-0" onclick="setUpFormToUpdateProduct(${productIndex})">
             <span class="fa-stack">
             <i class="fa-solid fa-circle text-white fa-stack-2x"></i>
             <i class="fa-solid text-primary fa-pen fa-stack-1x fa-inverse"></i>
             </span>
             </button>
-            <button class="btn p-0" onclick="deleteProduct(${i})">
+            <button class="btn p-0" onclick="deleteProduct(${productIndex})">
             <span class="fa-stack">
             <i class="fa-solid fa-circle text-white fa-stack-2x"></i>
             <i class="fa-solid text-danger fa-trash fa-stack-1x fa-inverse"></i>
